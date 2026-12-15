@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>сырда</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="src/managers/mapManager.js"></script>
+    <script src="src/managers/spriteManager.js"></script>
+    <script src="src/managers/gameManager.js"></script>
+    <script src="src/managers/eventManager.js"></script>
+    <script src="src/managers/movementManager.js"></script>
+    <script src="src/managers/soundManager.js"></script>
+    <script src="src/objects/Entity.js"></script>
+    <script src="src/objects/Player.js"></script>
+    <script src="src/objects/Skeleton.js"></script>
+    <script src="src/objects/Bat.js"></script>
+    <script src="src/objects/Wildfire.js"></script>
+    <script src="src/objects/Item.js"></script>
+    <script src="src/objects/SmallHealPotion.js"></script>
+    <script src="src/objects/OldSword.js"></script>
+    <script src="src/objects/Money.js"></script>
+    <script src="src/objects/AwesomeSword.js"></script>
+    <script src="src/objects/GoodSword.js"></script>
+    <script src="src/objects/states.js"></script>
+    <script src="src/utils.js"></script>
+</head>
+<body>
+<div class="mainDiv">
+    <div class="leftColumn">
+        <div class="UIContainer">
+            <div class="welcomeMessage" id="welcomeMessage"></div>
+            <div class="hp" id="hp">HP: 0</div>
+            <div class="dmg" id="dmg">Damage: 0</div>
+            <div class="attackRadius" id="attackRadius">Radius of attack: 0</div>
+            <div class="level" id="level">Level: 0</div>
+            <div class="score" id="score">Score: 0</div>
+        </div>
+        <div class="controls">
+            <h3>Урпавление</h3>
+            <p>
+                W A S D - ходьба <br>
+                SPACE - удар <br>
+                F - увернуться <br>
+            </p>
+        </div>
+    </div>
+
+    <canvas class="mainCanvas" id="canvasId" width="700" height="700" ></canvas>
+    <div class="scoreTable" id="scoreTable">
+        <h3>
+            TOP 10
+        </h3>
+    </div>
+</div>
+
+<script>
+    window.onload = () => {
+        read();
+        //clearScoreTable();
+        displayLeaderboard();
+        gameManager.loadLevel(1, "level1.json");
+
+    };
+
+    let canvas = document.getElementById("canvasId");
+    let ctx = canvas.getContext("2d");
+    ctx.imageSmoothingEnabled = false;
+
+    gameManager.play();
+
+
+</script>
+</body>
+</html>

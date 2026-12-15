@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>сырда</title>
+    <link rel="stylesheet" href="welcomePageStyle.css">
+</head>
+
+<body>
+<script>
+    function store() {
+        const inputName = document.getElementsByName("inputName")[0];
+        localStorage.setItem("username", inputName.value);
+    }
+
+    // Перенаправляем пользователя на главную страничку с игрой
+    function redirectFromWelcomePage(event) {
+        event.preventDefault();
+        store();
+        window.location = "index.html";
+    }
+</script>
+
+<form class="welcomeForm" onsubmit="redirectFromWelcomePage(event)">
+    <label>
+        Введите имя: <br>
+        <input type="text" placeholder="Имя пользователя" name="inputName" minlength="2" maxlength="10" required> <br>
+        <span id="error-message" style="color: red;"></span>
+    </label>
+    <button type="submit">
+        Меня так зовут!
+    </button>
+</form>
+</body>
+</html>

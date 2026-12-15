@@ -1,0 +1,8 @@
+const STATE = {
+    IDLE: "IDLE",
+    ATTACKING: "ATTACKING",
+    WALKING: "WALKING",
+    JUMPING: "JUMPING",
+    GETDMG: "GETDMG",
+    DIE: "DIE"
+}
