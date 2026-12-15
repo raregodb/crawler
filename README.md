@@ -3,6 +3,7 @@
 Web Course Work. 2024
 
 Top-down dungeon crawler built with HTML, CSS and JavaScript. Two levels, animated enemies, collectible items and a local top-10 leaderboard.
+
 **DEMO**: https://raregodb.github.io/crawler/welcomePage.html
 
 ## Screenshots
